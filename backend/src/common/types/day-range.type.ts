@@ -1,0 +1,1 @@
+export type DayRange = { dayStart: Date; dayEnd: Date };

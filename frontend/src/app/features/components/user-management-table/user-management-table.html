@@ -1,0 +1,86 @@
+<table class="user-management-table">
+    <colgroup>
+        <col span="3" class="col-standard" />
+        <col class="col-actions" />
+    </colgroup>
+    <thead>
+        <tr>
+            <th class="table-header-cell">
+                <div class="table-header-top">
+                    <span class="table-header-label">Usuário</span>
+                    <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+                        ariaLabel="Ordenar"></svg-icon>
+                </div>
+
+                <div class="table-header-filter">
+                    <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+                        ariaLabel="Filtrar"></svg-icon>
+                    <input type="text" class="table-header-input" />
+                </div>
+            </th>
+
+            <th class="table-header-cell">
+                <div class="table-header-top">
+                    <span class="table-header-label">E-mail</span>
+                    <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+                        ariaLabel="Ordenar"></svg-icon>
+                </div>
+
+                <div class="table-header-filter">
+                    <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+                        ariaLabel="Filtrar"></svg-icon>
+                    <input type="text" class="table-header-input" />
+                </div>
+            </th>
+
+            <th class="table-header-cell">
+                <div class="table-header-top">
+                    <span class="table-header-label">Perfil</span>
+                    <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+                        ariaLabel="Ordenar"></svg-icon>
+                </div>
+
+                <div class="table-header-filter">
+                    <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+                        ariaLabel="Filtrar"></svg-icon>
+                    <input type="text" class="table-header-input" />
+                </div>
+            </th>
+
+            <th class="table-header-cell table-header-cell--actions">
+                <div class="table-header-top">
+                    <span class="table-header-label">Ações</span>
+                    <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+                        ariaLabel="Ordenar"></svg-icon>
+                </div>
+
+                <div class="table-header-filter">
+                    <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+                        ariaLabel="Filtrar"></svg-icon>
+                    <input type="text" class="table-header-input" />
+                </div>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="users-row" *ngFor="let user of users; trackBy: trackByUserId">
+            <td class="name-cell">
+                <span>{{ user.name }}</span>
+            </td>
+            <td class="email-cell">
+                <span>{{ user.email }}</span>
+            </td>
+            <!-- <td class="role-cell">
+                <span>{{ user.? }}</span>
+            </td> -->
+            <td class="actions-cell">
+                <div class="actions-group">
+                    <button class="action-button edit-button" aria-label="Editar usuário"
+                        >
+                        <svg-icon src="assets/icons/edit.svg" svgClass="action-icon" ariaLabel="Editar"></svg-icon>
+                    </button>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>

@@ -1,0 +1,84 @@
+  <section class="stats-grid">
+    <div class="stat-card" *ngFor="let card of statCards">
+      <div class="card-icon">
+        <img [src]="'assets/icons/' + card.icon + '.svg'" alt="Ícone" />
+      </div>
+      <div class="card-content">
+        <span class="card-title">{{ card.title }}</span>
+        <p class="card-value">{{ card.value }}</p>
+        <div class="card-footer">
+          <span class="card-change-text">{{ card.changeText }}</span>
+          <span class="percentage" [ngClass]="{'positive': card.change > 0, 'negative': card.change < 0}">
+            {{ card.change > 0 ? '+' : '' }}{{ card.change }}%
+          </span>
+          vs mês anterior
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="dashboard-main">
+    <section class="content-card">
+      <div class="card-header">
+        <h2>
+        <img src="assets/icons/business_center.svg" alt="Logo" />
+          Próximas entrevistas
+        </h2>
+        <a href="#" class="view-more">Ver mais</a>
+      </div>
+      <ul class="interview-list">
+        <li *ngFor="let interview of upcomingInterviews" class="interview-item">
+          <div class="interview-details">
+            <span class="candidate-name">{{ interview.name }}</span>
+            <span class="candidate-role">{{ interview.role }}</span>
+            <div class="interview-meta">
+              <span class="icon-text">
+                <span class="material-icons-outlined">{{ interview.locationIcon }}</span>
+                {{ interview.location }}
+              </span>
+            </div>
+          </div>
+          <div class="interview-schedule">
+            <span class="icon-text">
+              <span class="material-icons-outlined">{{ interview.timeIcon }}</span>
+              {{ interview.time }}
+            </span>
+             <span class="icon-text">
+              <span class="material-icons-outlined">{{ interview.dateIcon }}</span>
+              {{ interview.date }}
+            </span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="content-card">
+      <div class="card-header">
+        <h2>
+          <img src="assets/icons/business_center.svg" alt="Logo" />
+          Últimas vagas
+        </h2>
+        <a href="#" class="view-more">Ver mais</a>
+      </div>
+      <ul class="job-list">
+        <li *ngFor="let job of latestJobs" class="job-item">
+          <div class="job-info">
+            <span class="job-title">{{ job.title }}</span>
+            <div class="job-meta">
+               <span class="icon-text">
+                <span class="material-icons-outlined">group</span>
+                {{ job.candidateCount }} candidatos
+              </span>
+              <span class="icon-text">
+                <span class="material-icons-outlined">location_on</span>
+                {{ job.location }}
+              </span>
+            </div>
+          </div>
+          <div class="job-update-time">
+            <span>{{ job.lastUpdate }}</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>

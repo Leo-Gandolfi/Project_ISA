@@ -1,0 +1,32 @@
+<div class="modal-backdrop" *ngIf="isOpen">
+    <div class="modal">
+        <header class="modal-header">
+            <h3>Invalidar currículo</h3>
+            <button class="close-modal-button" (click)="cancelInvalidate()">
+                <svg-icon src="assets/icons/close_modal.svg" svgClass="close-modal-button-icon"></svg-icon>
+            </button>
+        </header>
+
+        <div class="modal-body">
+            <section class="invalidate-confirm">
+                <div class="invalidate-confirm-panel">
+                    <span class="invalidate-confirm-message">
+                        Deseja realmente <strong>invalidar</strong> este currículo?
+                        Essa ação irá marcá-lo como inválido e ele deixará de aparecer na lista de válidos.
+                    </span>
+                </div>
+            </section>
+        </div>
+
+        <footer class="modal-footer">
+            <div class="actions-end">
+                <button class="cancel-button" (click)="cancelInvalidate()">
+                    <span class="cancel-button-label">Cancelar</span>
+                </button>
+                <button class="invalidate-button" (click)="confirmInvalidate()">
+                    <span class="invalidate-button-label">Invalidar currículo</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+</div>

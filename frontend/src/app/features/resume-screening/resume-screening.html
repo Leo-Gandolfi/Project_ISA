@@ -1,0 +1,121 @@
+<div class="screening-container">
+
+  <div class="column-card vagas-col">
+    <h2 class="column-title">Vagas</h2>
+    <input type="text" class="search-input" placeholder="Pesquise pelo nome da vaga">
+
+    <ul class="item-list">
+      <li *ngFor="let vaga of vagas" [ngClass]="{'selected': vaga === selectedVaga}">
+
+        <button type="button" (click)="selectVaga(vaga)">
+          <span class="item-title">{{ vaga.title }}</span>
+          <span class="item-subtitle">{{ vaga.candidates }} candidatos</span>
+        </button>
+
+      </li>
+    </ul>
+  </div>
+
+  <div class="arrow-icon">
+    <img src="/assets/icons/seta.svg" alt="">
+  </div>
+
+  <div class="column-card candidatos-col">
+    <h2 class="column-title">Candidatos</h2>
+    <input type="text" class="search-input" placeholder="Pesquise pelo nome do candidato">
+
+    <ul class="item-list">
+      <li *ngFor="let candidato of candidatos" [ngClass]="{'selected': candidato === selectedCandidato}">
+
+        <button type="button" (click)="selectCandidato(candidato)">
+          <div class="item-content">
+            <span class="item-title">{{ candidato.name }}</span>
+            <span class="item-adherence">
+              Aderência: {{ candidato.adherence }}
+              <span class="adherence-pill" [ngClass]="getAdherenceClass(candidato.adherence)">
+                {{ candidato.score }}%
+              </span>
+            </span>
+          </div>
+          <span class="info-icon">i</span>
+        </button>
+
+      </li>
+    </ul>
+
+    <button class="add-button">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M13 8H8V13C8 13.55 7.55 14 7 14C6.45 14 6 13.55 6 13V8H1C0.45 8 0 7.55 0 7C0 6.45 0.45 6 1 6H6V1C6 0.45 6.45 0 7 0C7.55 0 8 0.45 8 1V6H13C13.55 6 14 6.45 14 7C14 7.55 13.55 8 13 8Z"
+          fill="#3AAA8B" />
+      </svg>
+      Novo currículo
+    </button>
+  </div>
+
+  <div class="fab-container">
+    <div class="fab-approve">
+      <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M8.00011 17.4L0.60011 10C-0.200024 9.2 -0.200024 7.9 0.60011 7.1L2.00011 5.7C2.80011 4.9 4.10011 4.9 4.90011 5.7L9.40011 10.2L19.1001 0.5C19.9001 -0.3 21.2001 -0.3 22.0001 0.5L23.4001 1.9C24.2001 2.7 24.2001 4 23.4001 4.8L10.8001 17.4C10.0001 18.2 8.70011 18.2 8.00011 17.4Z"
+          fill="white" />
+      </svg>
+    </div>
+    <div class="fab-reject">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M10.4 9L17.7 1.7C18.1 1.3 18.1 0.7 17.7 0.3L17.7 0.3C17.3 -0.1 16.7 -0.1 16.3 0.3L9 7.6L1.7 0.3C1.3 -0.1 0.7 -0.1 0.3 0.3L0.3 0.3C-0.1 0.7 -0.1 1.3 0.3 1.7L7.6 9L0.3 16.3C-0.1 16.7 -0.1 17.3 0.3 17.7L0.3 17.7C0.7 18.1 1.3 18.1 1.7 17.7L9 10.4L16.3 17.7C16.7 18.1 17.3 18.1 17.7 17.7L17.7 17.7C18.1 17.3 18.1 16.7 17.7 16.3L10.4 9Z"
+          fill="white" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="triagem-col">
+    <div class="column-card aprovados-card">
+      <h2 class="column-title">Aprovados</h2>
+      <input type="text" class="search-input" placeholder="Pesquise pelo nome do candidato">
+      <ul class="item-list">
+        <li *ngFor="let aprovado of aprovados">
+          <div class="item-content">
+            <span class="item-title">{{ aprovado.name }}</span>
+            <span class="item-adherence">
+              Aderência: {{ aprovado.adherence }}
+              <span class="adherence-pill" [ngClass]="getAdherenceClass(aprovado.adherence)">
+                {{ aprovado.score }}%
+              </span>
+            </span>
+          </div>
+          <span class="info-icon">i</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="column-card reprovados-card">
+      <h2 class="column-title">Reprovados</h2>
+      <input type="text" class="search-input" placeholder="Pesquise pelo nome do candidato">
+      <ul class="item-list">
+        <li *ngFor="let reprovado of reprovados">
+          <div class="item-content">
+            <span class="item-title">{{ reprovado.name }}</span>
+            <span class="item-adherence">
+              Aderência: {{ reprovado.adherence }}
+              <span class="adherence-pill" [ngClass]="getAdherenceClass(reprovado.adherence)">
+                {{ reprovado.score }}%
+              </span>
+            </span>
+          </div>
+          <span class="info-icon">i</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="triagem-footer">
+      <div class="triagem-stats">
+        <p>6 triagens efetuadas</p>
+        <p>6 triagens pendentes</p>
+      </div>
+      <button class="confirm-button">Confirmar triagem</button>
+    </div>
+  </div>
+
+</div>

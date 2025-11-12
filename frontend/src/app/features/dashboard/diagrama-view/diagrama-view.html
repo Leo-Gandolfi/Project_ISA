@@ -1,0 +1,14 @@
+<div class="example-controls">
+  <div class="controls-row">
+    <h3>Node Alignment</h3>
+    <button (click)="alignLeft()"><code>'left'</code></button>
+    <button (click)="alignRight()"><code>'right'</code></button>
+    <button (click)="alignCenter()"><code>'center'</code></button>
+    <button (click)="alignJustify()"><code>'justify'</code></button>
+  </div>
+</div>
+
+<ag-charts
+  class="chart"
+  [options]="options"
+></ag-charts>

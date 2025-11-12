@@ -1,0 +1,380 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum ContractType {
+  PRESENCIAL   @map("Presencial")
+  HIBRIDO      @map("Híbrido")
+  REMOTO       @map("Remoto")
+}
+
+enum RequirementType {
+  OBRIGATORIO  @map("Obrigatório")
+  DESEJAVEL    @map("Desejável")
+}
+
+enum Visibility {
+  PUBLICA      @map("Pública")
+  PRIVADA      @map("Privada")
+  RESTRITA     @map("Restrita")
+}
+
+enum JobStatus {
+  EM_ANDAMENTO @map("Em andamento")
+  PAUSADA      @map("Pausada")
+  FINALIZADA   @map("Finalizada")
+}
+
+enum ResumeStatus {
+  VALIDO    @map("Válido")
+  INVALIDO  @map("Inválido")
+}
+
+enum InterviewDecisionStatus {
+  APROVADO     @map("Aprovado")
+  REPROVADO    @map("Reprovado")
+}
+
+enum RecommendationStatus {
+  SEGUIR              @map("Seguir")
+  ENTREVISTAR_NOVAMENTE @map("Entrevistar novamente")
+  DESCARTAR           @map("Descartar")
+}
+
+enum Adherence {
+  ALTA        @map("Alta")
+  MEDIA       @map("Média")
+  BAIXA       @map("Baixa")
+}
+
+enum SegmentSpeaker {
+  ENTREVISTADOR @map("Entrevistador")
+  CANDIDATO     @map("Candidato")
+  OUTRO         @map("Outro")
+}
+
+enum EntityType {
+  VAGA        @map("Vaga")
+  CURRICULO   @map("Currículo")
+  ENTREVISTA  @map("Entrevista")
+  USUARIO     @map("Usuário")
+  OUTRO       @map("Outro")
+}
+
+model Job {
+  id                     String       @id @default(uuid())
+  external_ref           String?      @unique
+  title                  String
+  position               String?
+  division               String?
+  address                String?
+  employment_type        String?
+  minimum_qualification  String?  @db.Text  
+  job_responsibilities   String?  @db.Text
+  hiring_manager         Json?
+  create_date_local      DateTime?
+  open_date_local        DateTime?
+  target_hire_date       DateTime?
+
+  // Mantém compatibilidade com o sistema atual
+  area                   String?
+  locality               String?
+  responsibilities       String? @db.Text
+  status                 JobStatus
+  visibility             Visibility
+  contract_type          ContractType?
+  raw_data               Json?
+  created_at             DateTime     @default(now())
+  updated_at             DateTime     @updatedAt
+
+  requirements Requirement[]
+  resumes      Resume[]
+  interviews   Interview[]
+}
+
+model Requirement {
+  id               String          @id @default(uuid())
+  requirement      String
+  requirement_type RequirementType
+
+  job_id String
+  job    Job    @relation(fields: [job_id], references: [id], onDelete: Cascade)
+}
+
+model Resume {
+  id            String @id @default(uuid())
+  full_name     String
+  gender        String
+  birth_date    DateTime
+  residence     String
+
+  original_name String
+  file_name     String
+  mime_type     String
+  size          Float
+  path          String
+
+  status        ResumeStatus
+
+  adherence     Adherence?
+  adherence_percentage Int?
+
+  uploaded_at    DateTime @default(now())
+  uploaded_by_id String
+  uploaded_by    User     @relation("ResumeUploadedBy", fields: [uploaded_by_id], references: [id])
+
+  review_note   String?
+  reviewed_at    DateTime?
+  reviewed_by_id String?
+  reviewed_by    User?     @relation("ResumeReviewedBy", fields: [reviewed_by_id], references: [id])
+
+  job_id String?
+  job    Job?    @relation(fields: [job_id], references: [id])
+
+  updated_at DateTime @updatedAt
+
+  experiences ResumeExperience[]
+  educations  ResumeEducation[]
+}
+
+model ResumeExperience {
+  id        String @id @default(uuid())
+  resume_id String
+  resume    Resume @relation(fields: [resume_id], references: [id], onDelete: Cascade)
+
+  title       String
+  company     String
+  start_date  DateTime
+  end_date    DateTime?
+  description String?
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([resume_id])
+}
+
+model ResumeEducation {
+  id        String @id @default(uuid())
+  resume_id String
+  resume    Resume @relation(fields: [resume_id], references: [id], onDelete: Cascade)
+
+  program     String
+  institution String
+  start_date  DateTime?
+  end_date    DateTime?
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([resume_id])
+}
+
+model Interview {
+  id           String   @id @default(uuid())
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+  starts_at    DateTime
+  ends_at      DateTime
+  link         String?
+  notes        String?
+
+  interviewer_id String
+  interviewer    User   @relation("InterviewInterviewer", fields: [interviewer_id], references: [id])
+
+  candidate_id String
+  candidate    User   @relation("InterviewCandidate", fields: [candidate_id], references: [id])
+
+  job_id String
+  job    Job    @relation(fields: [job_id], references: [id])
+
+  decision_status InterviewDecisionStatus?
+  decision_by_id  String?
+  decision_by     User?                    @relation("InterviewDecisionBy", fields: [decision_by_id], references: [id])
+  decision_at     DateTime?
+
+  interviewFinalRecommendation InterviewFinalRecommendation?
+  interviewSummary             InterviewSummary?
+  interviewFeedback           InterviewFeedback?
+
+  interviewTranscription       InterviewTranscription[]
+  interviewVoiceAnalysis       InterviewVoiceAnalysis[]
+  interviewRecords             InterviewRecord[]
+
+  @@index([starts_at])
+  @@index([interviewer_id, starts_at])
+  @@index([candidate_id, starts_at])
+  @@index([job_id, starts_at])
+}
+
+model InterviewRecord {
+  id            String @id @default(uuid())
+  original_name String
+  file_name     String
+  mime_type     String
+  size          Float
+  path          String
+
+  uploaded_at    DateTime @default(now())
+  uploaded_by_id String
+  uploaded_by    User     @relation("InterviewRecordingUploadedBy", fields: [uploaded_by_id], references: [id])
+
+  interview_id String
+  interview    Interview @relation(fields: [interview_id], references: [id])
+}
+
+model InterviewFeedback {
+  id      String @id @default(uuid())
+  content String
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  author_id String
+  author    User   @relation("FeedbackAuthor", fields: [author_id], references: [id])
+
+  interview_id String @unique
+  interview    Interview @relation(fields: [interview_id], references: [id])
+}
+
+model InterviewTranscription {
+  id           String   @id @default(uuid())
+  generated_at DateTime @default(now())
+  interview_id String   @unique
+  interview    Interview @relation(fields: [interview_id], references: [id])
+  segments     InterviewTranscriptionSegment[]
+}
+
+model InterviewTranscriptionSegment {
+  id            String  @id @default(uuid())
+  start_ms      Int
+  end_ms        Int
+  speaker       SegmentSpeaker @default(OUTRO)
+  text          String @db.Text
+
+  interview_transcription_id  String
+  transcription InterviewTranscription @relation(fields: [interview_transcription_id], references: [id])
+
+  @@index([interview_transcription_id, start_ms])
+  @@fulltext([text])
+}
+
+model InterviewSummary {
+  id         String @id @default(uuid())
+  strengths  String
+  weaknesses String
+
+  generated_at DateTime @default(now())
+
+  interview_id String @unique
+  interview    Interview @relation(fields: [interview_id], references: [id])
+}
+
+model InterviewVoiceAnalysis {
+  id            String  @id @default(uuid())
+  analysis_json Json
+  summary       String?
+
+  generated_at DateTime @default(now())
+
+  interview_id String
+  interview    Interview @relation(fields: [interview_id], references: [id])
+}
+
+model InterviewFinalRecommendation {
+  id             String               @id @default(uuid())
+  recommendation RecommendationStatus
+  justification  String
+
+  generated_at DateTime @default(now())
+
+  interview_id String @unique
+  interview    Interview @relation(fields: [interview_id], references: [id])
+}
+
+model AuditLog {
+  id          String     @id @default(uuid())
+  created_at  DateTime   @default(now())
+  
+  action      String
+  message     String     
+
+  user_id     String
+  user        User       @relation(fields: [user_id], references: [id])
+
+  entity_type  EntityType
+  entity_id    String
+
+  data        Json
+
+  @@index([created_at])
+  @@index([action])
+  @@index([user_id])
+  @@index([entity_type, entity_id])
+}
+
+model User {
+  id     String @id @default(uuid())
+  sso_id String @unique
+
+  token_version Int @default(1)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  interviewsAsCandidate   Interview[] @relation("InterviewCandidate")
+  interviewsAsInterviewer Interview[] @relation("InterviewInterviewer")
+  interviewsWithDecision  Interview[] @relation("InterviewDecisionBy")
+
+  interviewFeedbacks InterviewFeedback[] @relation("FeedbackAuthor")
+
+  interviewRecordsUploaded InterviewRecord[] @relation("InterviewRecordingUploadedBy")
+
+  resumesUploaded Resume[] @relation("ResumeUploadedBy")
+  resumesReviewed Resume[] @relation("ResumeReviewedBy")
+
+  auditLogs       AuditLog[]
+}
+
+model Region {
+  id      Int     @id
+  acronym String
+  name    String
+
+  states  State[]
+
+  @@unique([acronym])
+  @@unique([name])
+}
+
+model State {
+  id        Int        @id
+  acronym   String
+  name      String
+
+  region_id  Int
+  region    Region     @relation(fields: [region_id], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  municipalities Municipality[]
+
+  @@index([region_id])
+  @@unique([acronym])
+  @@unique([name])
+}
+
+model Municipality {
+  id       Int       @id
+  name     String
+
+  state_id  Int
+  state    State     @relation(fields: [state_id], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([state_id])
+  @@unique([name, state_id])
+}

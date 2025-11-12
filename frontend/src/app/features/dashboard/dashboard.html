@@ -1,0 +1,34 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-left">
+      <h1>Dashboard</h1>
+      <nav class="tabs">
+        <a routerLink="resumo" routerLinkActive="active" class="tab-item">
+          <img src="assets/icons/dashboard.svg" alt="Logo" />
+          Dashboard
+        </a>
+        <a routerLink="diagrama" routerLinkActive="active" class="tab-item">
+            <img src="assets/icons/sankey.svg" alt="Logo" />
+          Diagrama
+        </a>
+      </nav>
+    </div>
+    <div class="header-right action-buttons">
+      <button class="btn btn-primary">
+        <span class="material-icons-outlined">add</span>
+        Nova vaga
+      </button>
+      <button class="btn btn-secondary">
+        <span class="material-icons-outlined">assessment</span>
+        Gerar relatório do mês
+      </button>
+      <button class="btn btn-secondary">
+        <span class="material-icons-outlined">event</span>
+        Agendar entrevista
+      </button>
+    </div>
+  </header>
+
+  <router-outlet></router-outlet>
+
+</div>

@@ -1,0 +1,63 @@
+<table class="audit-logs-table">
+    <colgroup>
+        <col span="3" class="col-standard" />
+    </colgroup>
+    <thead>
+        <tr>
+            <th class="table-header-cell">
+                <div class="table-header-top">
+                    <span class="table-header-label">Usuário</span>
+                    <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+                        ariaLabel="Ordenar"></svg-icon>
+                </div>
+
+                <div class="table-header-filter">
+                    <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+                        ariaLabel="Filtrar"></svg-icon>
+                    <input type="text" class="table-header-input" />
+                </div>
+            </th>
+
+            <th class="table-header-cell">
+                <div class="table-header-top">
+                    <span class="table-header-label">Ação</span>
+                    <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+                        ariaLabel="Ordenar"></svg-icon>
+                </div>
+
+                <div class="table-header-filter">
+                    <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+                        ariaLabel="Filtrar"></svg-icon>
+                    <input type="text" class="table-header-input" />
+                </div>
+            </th>
+
+            <th class="table-header-cell">
+                <div class="table-header-top">
+                    <span class="table-header-label">Ocorreu em</span>
+                    <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+                        ariaLabel="Ordenar"></svg-icon>
+                </div>
+
+                <div class="table-header-filter">
+                    <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+                        ariaLabel="Filtrar"></svg-icon>
+                    <input type="text" class="table-header-input" />
+                </div>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="audit-logs-row" *ngFor="let auditLog of auditLogs; trackBy: trackByAuditLogId">
+            <td class="user-cell">
+                <span>{{ auditLog.userName }}</span>
+            </td>
+            <td class="message-cell">
+                <span>{{ auditLog.message }}</span>
+            </td>
+            <td class="created-at-cell">
+                <span>{{ auditLog.createdAt | date: 'dd/MM/yyyy' }}</span>
+            </td>
+        </tr>
+    </tbody>
+</table>

@@ -1,0 +1,127 @@
+<table class="resumes-table">
+  <colgroup>
+    <col span="5" class="col-standard" />
+    <col class="col-actions" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th class="table-header-cell">
+        <div class="table-header-top">
+          <span class="table-header-label">Acesso</span>
+          <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+            ariaLabel="Ordenar"></svg-icon>
+        </div>
+
+        <div class="table-header-filter">
+          <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+            ariaLabel="Filtrar"></svg-icon>
+          <input type="text" class="table-header-input" />
+        </div>
+      </th>
+
+      <th class="table-header-cell">
+        <div class="table-header-top">
+          <span class="table-header-label">Título</span>
+          <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+            ariaLabel="Ordenar"></svg-icon>
+        </div>
+
+        <div class="table-header-filter">
+          <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+            ariaLabel="Filtrar"></svg-icon>
+          <input type="text" class="table-header-input" />
+        </div>
+      </th>
+
+      <th class="table-header-cell">
+        <div class="table-header-top">
+          <span class="table-header-label">Localidade</span>
+          <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+            ariaLabel="Ordenar"></svg-icon>
+        </div>
+
+        <div class="table-header-filter">
+          <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+            ariaLabel="Filtrar"></svg-icon>
+          <input type="text" class="table-header-input" />
+        </div>
+      </th>
+
+      <th class="table-header-cell">
+        <div class="table-header-top">
+          <span class="table-header-label">Tipo de contrato</span>
+          <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+            ariaLabel="Ordenar"></svg-icon>
+        </div>
+
+        <div class="table-header-filter">
+          <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+            ariaLabel="Filtrar"></svg-icon>
+          <input type="text" class="table-header-input" />
+        </div>
+      </th>
+
+      <th class="table-header-cell">
+        <div class="table-header-top">
+          <span class="table-header-label">Requisitos</span>
+          <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+            ariaLabel="Ordenar"></svg-icon>
+        </div>
+
+        <div class="table-header-filter">
+          <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+            ariaLabel="Filtrar"></svg-icon>
+          <input type="text" class="table-header-input" />
+        </div>
+      </th>
+
+      <th class="table-header-cell table-header-cell--actions">
+        <div class="table-header-top">
+          <span class="table-header-label">Ações</span>
+          <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+            ariaLabel="Ordenar"></svg-icon>
+        </div>
+
+        <div class="table-header-filter">
+          <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+            ariaLabel="Filtrar"></svg-icon>
+          <input type="text" class="table-header-input" />
+        </div>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="vacancies-row" *ngFor="let vacancy of vacancies; trackBy: trackByVacancyId">
+      <td class="visibility-cell">
+        <span>{{ vacancy.visibility }}</span>
+      </td>
+      <td class="title-cell">
+        <span>{{ vacancy.title }}</span>
+      </td>
+      <td class="locality-cell">
+        <span>{{ vacancy.locality }}</span>
+      </td>
+      <td class="contract-type-cell">
+        <span>{{ vacancy.contract_type }}</span>
+      </td>
+      <td class="requirements-cell">
+        <!-- <span>{{ vacancy.requirements }}</span> -->
+      </td>
+      <td class="actions-cell">
+        <div class="actions-group">
+          <button class="action-button edit-button" aria-label="Editar vaga" (click)="editVacancy(vacancy)">
+            <svg-icon src="assets/icons/edit.svg" svgClass="action-icon" ariaLabel="Editar"></svg-icon>
+          </button>
+
+          <button class="action-button delete-button" aria-label="Excluir vaga" (click)="deleteVacancy(vacancy)">
+            <svg-icon src="assets/icons/delete.svg" svgClass="action-icon" ariaLabel="Excluir"></svg-icon>
+          </button>
+
+          <button class="action-button info-button" aria-label="Ver detalhes da vaga" (click)="infoVacancy(vacancy)">
+            <svg-icon src="assets/icons/info.svg" svgClass="action-icon" ariaLabel="Detalhes"></svg-icon>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

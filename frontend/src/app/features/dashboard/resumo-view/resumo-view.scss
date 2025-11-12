@@ -1,0 +1,171 @@
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+
+  .card-icon {
+    font-size: 2.5rem;
+    color: var(--text-light);
+  }
+
+  .card-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-light);
+    letter-spacing: 0.5px;
+  }
+
+  .card-value {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin: 0.25rem 0;
+  }
+
+  .card-footer {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+
+    .percentage {
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 600;
+
+      &.positive {
+        background-color: #e9f7ef;
+        color: var(--positive-color);
+      }
+      &.negative {
+        background-color: #fdedec;
+        color: var(--negative-color);
+      }
+    }
+  }
+}
+
+.dashboard-main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 1.5rem;
+}
+
+.content-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+
+    h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-secondary);
+    }
+
+    .view-more {
+      text-decoration: none;
+      color: var(--primary-color);
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.icon-text {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-light);
+
+  .material-icons-outlined {
+    font-size: 1.2rem;
+  }
+}
+
+.interview-list, .job-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+}
+
+.interview-item {
+  .interview-details {
+    .candidate-name {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .candidate-role {
+      display: block;
+      color: var(--primary-color);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+  }
+  .interview-schedule {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    text-align: right;
+  }
+}
+
+.job-item {
+  .job-info {
+    .job-title {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .job-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+  }
+  .job-update-time {
+    color: var(--text-light);
+    font-size: 0.8rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+}

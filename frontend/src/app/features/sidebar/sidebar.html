@@ -1,0 +1,30 @@
+<aside class="sidebar" [class.collapsed]="isSidebarCollapsed">
+  <div class="sidebar-top">
+    <a href="#" class="logo">
+      <svg-icon src="assets/icons/jacto-logo.svg" svgClass="logo-icon">
+      </svg-icon>
+    </a>
+    <button class="toggle-button" (click)="onToggleSidebar($event)">
+      <svg-icon [src]="toggleIcon.icon" class="toggle-icon"></svg-icon>
+      <span class="toggle-icon-label">{{ toggleIcon.label }}</span>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li *ngFor="let item of navItems" class="nav-item">
+        <a [routerLink]="item.id" routerLinkActive="active" class="nav-link">
+          <svg-icon [src]="item.icon" class="nav-icon"></svg-icon>
+          <span class="nav-label">{{ item.label }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <a href="#" class="nav-link">
+      <svg-icon [src]="logoutIcon.icon" class="nav-icon"></svg-icon>
+      <span class="nav-label">{{ logoutIcon.label }}</span>
+    </a>
+  </div>
+</aside>

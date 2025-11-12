@@ -1,0 +1,82 @@
+<div *ngIf="isLoading" class="loading-container">
+    <p>Carregando detalhes da vaga...</p>
+</div>
+
+<div *ngIf="!isLoading && vacancy" class="info-container">
+    <div class="info-container-content">
+        <div class="info-container-header">
+            <nav aria-label="breadcrumb">
+                <p-breadcrumb [model]="items" styleClass="app-breadcrumb"></p-breadcrumb>
+            </nav>
+        </div>
+
+        <div class="teste">
+            <div class="form-grid">
+                <div class="field-group full-width">
+                    <label for="title">Título da vaga</label>
+                    <input type="text" id="title" [value]="vacancy?.title" readonly>
+                </div>
+                <div class="field-group">
+                    <label for="area">Área</label>
+                    <input type="text" id="area" [value]="vacancy?.area" readonly>
+                </div>
+                <div class="field-group">
+                    <label for="contract_type">Tipo de contrato</label>
+                    <input type="text" id="contract_type" [value]="vacancy?.contract_type" readonly>
+                </div>
+                <div class="field-group">
+                    <label for="locality">Localidade</label>
+                    <input type="text" id="locality" [value]="vacancy?.locality" readonly>
+                </div>
+                <div class="field-group">
+                    <label for="visibility">Acesso</label>
+                    <input type="text" id="visibility" [value]="vacancy?.visibility" readonly>
+                </div>
+            </div>
+
+            <div class="field-group full-width">
+                <label for="responsibilities">Responsabilidades</label>
+                <textarea id="responsibilities" rows="5" readonly>{{ vacancy?.responsibilities }}</textarea>
+            </div>
+
+            <div class="requirements-grid">
+                <div class="requirements-list">
+                    <h4>Requisitos obrigatórios</h4>
+                    <div *ngIf="requiredRequirements.length > 0; else noRequired">
+                        <p *ngFor="let req of requiredRequirements">{{ req.requirement }}</p>
+                    </div>
+                    <ng-template #noRequired>
+                        <p>Nenhum requisito obrigatório informado.</p>
+                    </ng-template>
+                </div>
+                <div class="requirements-list">
+                    <h4>Requisitos desejáveis</h4>
+                    <div *ngIf="desirableRequirements.length > 0; else noDesirable">
+                        <p *ngFor="let req of desirableRequirements">{{ req.requirement }}</p>
+                    </div>
+                    <ng-template #noDesirable>
+                        <p>Nenhum requisito desejável informado.</p>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="buttons-end">
+        <button class="edit-button" (click)="editVacancy()">
+            <span class="edit-button-label">Editar vaga</span>
+        </button>
+        <button class="pause-button" (click)="pauseVacancy()">
+            <span class="pause-button-label">{{ vacancy?.status === 'EM_ANDAMENTO' ? 'Pausar vaga' : 'Retomar vaga' }}</span>
+        </button>
+        <button class="delete-button" (click)="deleteVacancy()">
+            <span class="delete-button-label">Excluir vaga</span>
+        </button>
+        <button class="duplicate-button" (click)="duplicateVacancy()">
+            <span class="duplicate-button-label">Duplicar vaga</span>
+        </button>
+        <button class="apply-button" [disabled]="vacancy?.status !== 'EM_ANDAMENTO'" (click)="applyForVacancy()">
+                <span class="apply-button-label">Candidatar-se</span>
+            </button>
+    </div>
+</div>

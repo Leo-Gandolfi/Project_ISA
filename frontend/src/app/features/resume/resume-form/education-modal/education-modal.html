@@ -1,0 +1,73 @@
+<div class="modal-backdrop" *ngIf="isOpen">
+    <div class="modal" [ngClass]="'modal--' + mode">
+        <header class="modal-header">
+            <h3>{{ titleText }}</h3>
+            <button class="close-modal-button" (click)="closeModal()">
+                <svg-icon src="assets/icons/close_modal.svg" svgClass="close-modal-button-icon"></svg-icon>
+            </button>
+        </header>
+
+        <section class="modal-body">
+            <form *ngIf="mode !== 'delete'" [formGroup]="educationForm" class="education-form" novalidate>
+                <div class="form-columns">
+                    <section class="form-section">
+                        <div class="section-content">
+                            <div class="field">
+                                <label for="program">Programa</label>
+                                <input id="program" type="text" formControlName="program">
+                            </div>
+
+                            <div class="field-row">
+                                <div class="field">
+                                    <label for="institution">Instituição</label>
+                                    <input id="institution" type="text" formControlName="institution">
+                                </div>
+                                <div class="field">
+                                    <label for="period">Período</label>
+                                    <div class="date-picker">
+                                        <p-datepicker id="period" formControlName="period" [dateFormat]="dateFormat" [view]="datePickerView"
+                                            selectionMode="range" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </form>
+
+            <div *ngIf="mode === 'delete'" class="delete-confirm">
+                <div class="delete-confirm-panel">
+                    <span class="delete-confirm-message">
+                        Deseja realmente excluir esta educação? Esta ação <strong>não</strong> pode ser revertida.
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="modal-footer">
+            <div class="actions-start" *ngIf="mode === 'edit'">
+                <button class="delete-button" (click)="requestDelete()">
+                    <span class="delete-button-label">Remover</span>
+                </button>
+            </div>
+
+            <div class="actions-end" *ngIf="mode !== 'delete'">
+                <button class="cancel-button" (click)="closeModal()">
+                    <span class="cancel-button-label">Cancelar</span>
+                </button>
+                <button class="save-button" [disabled]="educationForm.invalid" (click)="onSave()">
+                    <span class="save-button-label">Salvar</span>
+                </button>
+            </div>
+
+            <div class="actions-end" *ngIf="mode === 'delete'">
+                <button class="cancel-button" (click)="cancelDelete()">
+                    <span class="cancel-button-label">Cancelar</span>
+                </button>
+                <button class="delete-confirm-button" (click)="confirmDelete()">
+                    <span class="delete-confirm-button-label">Remover</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+</div>

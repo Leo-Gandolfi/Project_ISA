@@ -1,0 +1,118 @@
+<div class="page-wrapper" [ngClass]="{'chat-open': isChatVisible}">
+    <div class="form-container">
+        <div class="form-container-content">
+            <div class="form-header">
+                <nav aria-label="breadcrumb">
+                    <p-breadcrumb [model]="items" styleClass="app-breadcrumb"></p-breadcrumb>
+                </nav>
+                <button class="smart-job" (click)="toggleChat()">
+                    <img src="assets/icons/star.svg" alt="">
+                    <span>Criador inteligente de vagas</span>
+                </button>
+            </div>
+
+            <form class="vacancy-form" [formGroup]="vacancyForm" (ngSubmit)="onSubmit()">
+                <div class="p-field">
+                    <label for="title">Título da vaga</label>
+                    <input id="title" type="text" pInputText formControlName="title" />
+                </div>
+
+                <div class="p-formgrid grid">
+                    <div class="p-field col">
+                        <label for="area">Área</label>
+                        <input id="area" type="text" pInputText formControlName="area" />
+                    </div>
+                    <div class="p-field col">
+                        <label for="contractType">Tipo de contrato</label>
+                        <select id="contractType" formControlName="contractType" class="native-select">
+                            <option [ngValue]="null" disabled>Selecione</option>
+                            <option *ngFor="let type of contractTypes" [value]="type.value">{{ type.label }}</option>
+                        </select>
+                    </div>
+                    <div class="p-field col">
+                        <label for="location">Localidade</label>
+                        <input id="location" type="text" pInputText formControlName="locality" />
+                    </div>
+                    <div class="p-field col">
+                        <label for="access">Acesso</label>
+                        <select id="access" formControlName="visibility" class="native-select">
+                            <option [ngValue]="null" disabled>Selecione</option>
+                            <option *ngFor="let type of accessTypes" [value]="type.value">{{ type.label }}</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="p-field">
+                    <label for="responsibilities">Responsabilidades</label>
+                    <quill-editor formControlName="responsibilities" [modules]="customQuillModules"
+                        [formats]="customQuillFormats" placeholder="Exemplo de texto">
+                    </quill-editor>
+                </div>
+
+                <div class="p-formgrid grid">
+                    <div class="p-field col">
+                        <label>Requisitos obrigatórios</label>
+                        <div class="requirement-list">
+                            <div *ngFor="let req of requiredRequirements.controls; let i = index"
+                                class="requirement-item">
+                                <span>{{ req.value }}</span>
+                                <button pButton type="button" icon="pi pi-times"
+                                    (click)="removeRequirement('required', i)"></button>
+                            </div>
+                        </div>
+                        <div class="p-inputgroup">
+                            <input type="text" pInputText placeholder="ex: UI/UX, Desenvolvimento Frontend..."
+                                #requiredInput
+                                (keydown.enter)="addRequirement('required', requiredInput); $event.preventDefault()">
+                            <button pButton type="button" icon="pi pi-plus"
+                                (click)="addRequirement('required', requiredInput)"></button>
+                        </div>
+                    </div>
+                    <div class="p-field col">
+                        <label>Requisitos desejáveis</label>
+                        <div class="requirement-list">
+                            <div *ngFor="let req of desiredRequirements.controls; let i = index"
+                                class="requirement-item">
+                                <span>{{ req.value }}</span>
+                                <button pButton type="button" icon="pi pi-times"
+                                    (click)="removeRequirement('desired', i)"></button>
+                            </div>
+                        </div>
+                        <div class="p-inputgroup">
+                            <input type="text" pInputText placeholder="ex: UI/UX, Desenvolvimento Frontend..."
+                                #desiredInput
+                                (keydown.enter)="addRequirement('desired', desiredInput); $event.preventDefault()">
+                            <button pButton type="button" icon="pi pi-plus"
+                                (click)="addRequirement('desired', desiredInput)"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-field p-field-skills">
+                    <label for="skills">Competências</label>
+                    <div class="chip-container">
+                        <div class="chip-list">
+                            <div *ngFor="let skill of skills.controls; let i = index" class="chip-item">
+                                <span>{{ skill.value }}</span>
+                                <i class="pi pi-times-circle" (click)="removeSkill(i)"></i>
+                            </div>
+                        </div>
+                        <div class="p-inputgroup">
+                            <input type="text" pInputText placeholder="Digite e pressione Enter..." #skillInput
+                                (keydown.enter)="addSkill(skillInput); $event.preventDefault()">
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="form-footer">
+            <button class="save-button" type="submit" [disabled]="vacancyForm.invalid">
+                <span class="save-button-label">{{ isEditMode ? 'Salvar Alterações' : 'Salvar' }}</span>
+            </button>
+        </div>
+    </div>
+
+    <app-chat-message *ngIf="isChatVisible" (closeChat)="toggleChat()" (suggestionAccepted)="handleSuggestion($event)">
+    </app-chat-message>
+</div>

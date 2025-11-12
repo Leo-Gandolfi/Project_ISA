@@ -1,0 +1,220 @@
+<div class="form-container">
+    <div class="teste">
+        <div class="form-header">
+            <nav aria-label="breadcrumb">
+                <p-breadcrumb [model]="items" styleClass="app-breadcrumb"></p-breadcrumb>
+            </nav>
+        </div>
+        <form [formGroup]="resumeForm" class="resume-form">
+            <div class="layout-grid">
+                <aside class="upload-card">
+                    <div class="upload-card-content">
+                        <ng-container *ngIf="hasFile; else noFile">
+                            <div class="uploaded-preview">
+                                <div class="file-card">
+                                    <div class="file-card-header">
+                                        <div class="file-info">
+                                            <svg width="16" height="20" viewBox="0 0 16 20"
+                                                xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                                aria-label="Ícone currículo" role="img" focusable="false">
+                                                <path
+                                                    d="M4 16H12V14H4V16ZM4 12H12V10H4V12ZM2 20C1.45 20 0.979167 19.8042 0.5875 19.4125C0.195833 19.0208 0 18.55 0 18V2C0 1.45 0.195833 0.979167 0.5875 0.5875C0.979167 0.195833 1.45 0 2 0H10L16 6V18C16 18.55 15.8042 19.0208 15.4125 19.4125C15.0208 19.8042 14.55 20 14 20H2ZM9 7V2H2V18H14V7H9Z" />
+                                            </svg>
+                                            <div class="file-meta">
+                                                <div class="file-name" [title]="fileName">
+                                                    {{ fileName }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button class="remove-attachment-button" (click)="removeFile()">
+                                            <svg-icon src="assets/icons/close_small.svg"
+                                                svgClass="remove-attachment-icon"></svg-icon>
+                                            <span class="remove-attachment-button-label">Remover anexo</span>
+                                        </button>
+                                    </div>
+                                    <div class="file-thumb-wrapper" *ngIf="isPreviewable; else noPreviewAvailable">
+                                        <canvas #pdfThumbCanvas class="file-thumb-canvas"
+                                            [class.hidden-thumb]="loadingPreview || !previewReady">
+                                        </canvas>
+                                        <div *ngIf="loadingPreview" class="loading-container overlay-center">
+                                            <div class="spinner"></div>
+                                        </div>
+                                        <div *ngIf="!loadingPreview && !previewReady"
+                                            class="file-fallback overlay-center">
+                                            <p class="file-fallback-text">
+                                                Pré-visualização indisponível.
+                                            </p>
+                                            <p class="file-fallback-hint">
+                                                Não foi possível gerar a imagem do PDF.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <ng-template #noPreviewAvailable>
+                                        <div class="file-thumb-wrapper">
+                                            <div class="file-fallback">
+                                                <p class="file-fallback-text">
+                                                    Pré-visualização indisponível.
+                                                </p>
+                                                <p class="file-fallback-hint">
+                                                    Esse formato não possui pré-visualização.
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </ng-template>
+                                </div>
+                            </div>
+                        </ng-container>
+                        <ng-template #noFile>
+                            <div class="upload-icon">
+                                <svg width="16" height="20" viewBox="0 0 16 20" xmlns="http://www.w3.org/2000/svg"
+                                    fill="currentColor" aria-label="Ícone currículo" role="img" focusable="false">
+                                    <path
+                                        d="M4 16H12V14H4V16ZM4 12H12V10H4V12ZM2 20C1.45 20 0.979167 19.8042 0.5875 19.4125C0.195833 19.0208 0 18.55 0 18V2C0 1.45 0.195833 0.979167 0.5875 0.5875C0.979167 0.195833 1.45 0 2 0H10L16 6V18C16 18.55 15.8042 19.0208 15.4125 19.4125C15.0208 19.8042 14.55 20 14 20H2ZM9 7V2H2V18H14V7H9Z" />
+                                </svg>
+                            </div>
+                            <h4 class="upload-title">Currículo</h4>
+                            <p class="upload-subtitle">Clique para anexar ou arraste o documento</p>
+                            <p class="upload-format">PDF ou DOCX</p>
+                            <button class="upload-button" (click)="openFileDialog()">
+                                <svg-icon src="assets/icons/upload-icon.svg" svgClass="upload-button-icon"></svg-icon>
+                                <span class="upload-button-label">Anexar arquivo</span>
+                            </button>
+                            <input #fileInput id="resumeFile" class="visually-hidden-file" type="file"
+                                accept=".pdf,.doc,.docx" (change)="onFileSelected($event)" />
+                        </ng-template>
+                    </div>
+                </aside>
+                <div class="form-columns">
+                    <section class="form-section">
+                        <p-divider align="center" class="section-divider">
+                            <span class="section-divider-label">Dados pessoais</span>
+                        </p-divider>
+                        <div class="section-content">
+                            <div class="field">
+                                <label for="fullName">Nome completo</label>
+                                <input id="fullName" type="text" formControlName="fullName"
+                                    [ngClass]="{ 'invalid': isInvalid('fullName') }">
+                                <div class="error-message" *ngIf="showRequiredError('fullName')">
+                                    Nome completo é obrigatório
+                                </div>
+                            </div>
+                            <div class="field-row">
+                                <div class="field">
+                                    <label for="gender">Gênero</label>
+                                    <input id="gender" type="text" formControlName="gender"
+                                        [ngClass]="{ 'invalid': isInvalid('gender') }">
+                                    <div class="error-message" *ngIf="showRequiredError('gender')">
+                                        Gênero é obrigatório
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="birthDate">Data de nascimento</label>
+                                    <div class="date-picker">
+                                        <p-datepicker id="birthDate" formControlName="birthDate" dateFormat="dd/mm/yy"
+                                            [ngClass]="{ 'invalid': isInvalid('birthDate') }" />
+                                    </div>
+                                    <div class="error-message" *ngIf="showRequiredError('birthDate')">
+                                        Data de nascimento é obrigatória
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="residence">Residência</label>
+                                    <input id="residence" type="text" formControlName="residence"
+                                        [ngClass]="{ 'invalid': isInvalid('residence') }">
+                                    <div class="error-message" *ngIf="showRequiredError('residence')">
+                                        Residência é obrigatória
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="form-section">
+                        <p-divider align="center" class="section-divider">
+                            <span class="section-divider-label">Experiência</span>
+                        </p-divider>
+                        <div class="section-content">
+                            <div class="experience-wrapper">
+                                <div class="experiences-list">
+                                    <div class="experience-item"
+                                        *ngFor="let exp of experiences.controls; let index = index; trackBy: trackByIndex">
+                                        <div class="experience-text">
+                                            <h4 class="experience-title">{{ exp.value.title }}</h4>
+                                            <div class="experience-company">{{ exp.value.company }}</div>
+                                            <div class="experience-dates">
+                                                {{ exp.value.start_date }} até
+                                                {{ exp.value.end_date ?? '-' }}
+                                            </div>
+                                        </div>
+                                        <div class="experience-actions">
+                                            <button class="edit-link-button" (click)="openEditExperienceModal(index)">
+                                                <span class="edit-link-button-label">Editar</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="add-experience-row">
+                                    <button class="add-experience-button" (click)="openCreateExperienceModal()">
+                                        <svg-icon src="assets/icons/add.svg"
+                                            svgClass="add-experience-button-icon"></svg-icon>
+                                        <span class="add-experience-button-label">Adicionar experiência</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="form-section">
+                        <p-divider align="center" class="section-divider">
+                            <span class="section-divider-label">Educação</span>
+                        </p-divider>
+                        <div class="section-content">
+                            <div class="education-wrapper">
+                                <div class="educations-list">
+                                    <div class="education-item"
+                                        *ngFor="let edc of educations.controls; let index = index; trackBy: trackByIndex">
+                                        <div class="education-text">
+                                            <h4 class="education-program">{{ edc.value.program }}</h4>
+                                            <div class="education-institution">{{ edc.value.institution }}</div>
+                                            <div class="education-dates">
+                                                {{ edc.value.start_date ?? '-' }} até
+                                                {{ edc.value.end_date ?? '-' }}
+                                            </div>
+                                        </div>
+                                        <div class="education-actions">
+                                            <button class="edit-link-button" (click)="openEditEducationModal(index)">
+                                                <span class="edit-link-button-label">Editar</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="add-education-row">
+                                    <button class="add-education-button" (click)="openCreateEducationModal()">
+                                        <svg-icon src="assets/icons/add.svg"
+                                            svgClass="add-education-button-icon"></svg-icon>
+                                        <span class="add-education-button-label">Adicionar educação</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="form-footer">
+        <button class="save-button" type="submit" [disabled]="resumeForm.invalid" (click)="onSubmit()">
+            <span class="save-button-label">Salvar</span>
+        </button>
+    </div>
+</div>
+
+<app-experience-modal [isOpen]="isExperienceModalOpen" [mode]="mode" [experience]="selectedExperience"
+    (closed)="closeExperienceModal()" (saved)="onExperienceSaved($event)" (deleteIntent)="onDeleteIntent()"
+    (deleted)="onExperienceDeleted()" (deleteCanceled)="onDeleteCanceled()"></app-experience-modal>
+
+<app-education-modal [isOpen]="isEducationModalOpen" [mode]="mode" [education]="selectedEducation"
+    (closed)="closeEducationModal()" (saved)="onEducationSaved($event)" (deleteIntent)="onDeleteIntent()"
+    (deleted)="onEducationDeleted()" (deleteCanceled)="onDeleteCanceled()"></app-education-modal>
+
+<app-resume-extraction-loading-modal [visible]="isResumeExtractionLoading">
+</app-resume-extraction-loading-modal>

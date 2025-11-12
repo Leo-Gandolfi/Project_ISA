@@ -1,0 +1,130 @@
+<table class="resumes-table">
+  <colgroup>
+    <col span="5" class="col-standard" />
+    <col class="col-actions" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th class="table-header-cell">
+        <div class="table-header-top">
+          <span class="table-header-label">Nome</span>
+          <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+            ariaLabel="Ordenar"></svg-icon>
+        </div>
+
+        <div class="table-header-filter">
+          <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+            ariaLabel="Filtrar"></svg-icon>
+          <input type="text" class="table-header-input" />
+        </div>
+      </th>
+
+      <th class="table-header-cell">
+        <div class="table-header-top">
+          <span class="table-header-label">Gênero</span>
+          <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+            ariaLabel="Ordenar"></svg-icon>
+        </div>
+
+        <div class="table-header-filter">
+          <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+            ariaLabel="Filtrar"></svg-icon>
+          <input type="text" class="table-header-input" />
+        </div>
+      </th>
+
+      <th class="table-header-cell">
+        <div class="table-header-top">
+          <span class="table-header-label">Idade</span>
+          <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+            ariaLabel="Ordenar"></svg-icon>
+        </div>
+
+        <div class="table-header-filter">
+          <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+            ariaLabel="Filtrar"></svg-icon>
+          <input type="text" class="table-header-input" />
+        </div>
+      </th>
+
+      <th class="table-header-cell">
+        <div class="table-header-top">
+          <span class="table-header-label">Última experiência</span>
+          <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+            ariaLabel="Ordenar"></svg-icon>
+        </div>
+
+        <div class="table-header-filter">
+          <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+            ariaLabel="Filtrar"></svg-icon>
+          <input type="text" class="table-header-input" />
+        </div>
+      </th>
+
+      <th class="table-header-cell">
+        <div class="table-header-top">
+          <span class="table-header-label">Graduação</span>
+          <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+            ariaLabel="Ordenar"></svg-icon>
+        </div>
+
+        <div class="table-header-filter">
+          <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+            ariaLabel="Filtrar"></svg-icon>
+          <input type="text" class="table-header-input" />
+        </div>
+      </th>
+
+      <th class="table-header-cell table-header-cell--actions">
+        <div class="table-header-top">
+          <span class="table-header-label">Ações</span>
+          <svg-icon src="assets/icons/sort-vertical.svg" svgClass="table-header-sort-icon"
+            ariaLabel="Ordenar"></svg-icon>
+        </div>
+
+        <div class="table-header-filter">
+          <svg-icon src="assets/icons/filter-lines.svg" svgClass="table-header-filter-icon"
+            ariaLabel="Filtrar"></svg-icon>
+          <input type="text" class="table-header-input" />
+        </div>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="resumes-row" *ngFor="let resume of resumes; trackBy: trackByResumeId">
+      <td class="name-cell">
+        <span>{{ resume.fullName }}</span>
+      </td>
+      <td class="gender-cell">
+        <span>{{ resume.gender }}</span>
+      </td>
+      <td class="age-cell">
+        <span>{{ resume.age }}</span>
+      </td>
+      <td class="last-experience-cell">
+        <span>{{ resume.lastExperienceTitle || '-' }}</span>
+      </td>
+      <td class="graduation-cell">
+        <span>{{ resume.lastEducationProgram || '-' }}</span>
+      </td>
+      <td class="actions-cell">
+        <div class="actions-group">
+          <button class="action-button edit-button" aria-label="Editar currículo" (click)="editResume(resume)">
+            <svg-icon src="assets/icons/edit.svg" svgClass="action-icon" ariaLabel="Editar"></svg-icon>
+          </button>
+
+          <button class="action-button delete-button" aria-label="Excluir currículo" (click)="openDeleteModal(resume)">
+            <svg-icon src="assets/icons/delete.svg" svgClass="action-icon" ariaLabel="Excluir"></svg-icon>
+          </button>
+
+          <button class="action-button info-button" aria-label="Ver detalhes do currículo" (click)="infoResume(resume)">
+            <svg-icon src="assets/icons/info.svg" svgClass="action-icon" ariaLabel="Detalhes"></svg-icon>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<app-delete-resume-modal [isOpen]="isDeleteModalOpen" [resume]="resumeToDelete" (closed)="closeDeleteModal()"
+  (deleted)="deleteResume($event)"></app-delete-resume-modal>

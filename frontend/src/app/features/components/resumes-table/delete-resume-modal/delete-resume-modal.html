@@ -1,0 +1,32 @@
+<div class="modal-backdrop" *ngIf="isOpen">
+    <div class="modal">
+        <header class="modal-header">
+            <h3>Remover currículo</h3>
+            <button class="close-modal-button" (click)="cancelDelete()">
+                <svg-icon src="assets/icons/close_modal.svg" svgClass="close-modal-button-icon"></svg-icon>
+            </button>
+        </header>
+
+        <div class="modal-body">
+            <section class="delete-confirm">
+                <div class="delete-confirm-panel">
+                    <span class="delete-confirm-message">
+                        Deseja realmente excluir este currículo?
+                        Esta ação <strong>não</strong> pode ser revertida.
+                    </span>
+                </div>
+            </section>
+        </div>
+
+        <footer class="modal-footer">
+            <div class="actions-end">
+                <button class="cancel-button" (click)="cancelDelete()">
+                    <span class="cancel-button-label">Cancelar</span>
+                </button>
+                <button class="delete-button" (click)="confirmDelete()">
+                    <span class="delete-button-label">Remover</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+</div>

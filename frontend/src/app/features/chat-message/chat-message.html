@@ -1,0 +1,38 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <img src="assets/icons/PRS.svg" alt="PRS Logo" class="chat-logo">
+    <button pButton icon="pi pi-times" class="p-button-rounded close-button" (click)="onClose()"></button>
+  </div>
+
+  <div class="chat-body">
+    <div *ngFor="let msg of messages" class="message-wrapper">
+      <div class="message" [ngClass]="{ 'user-message': msg.sender === 'user', 'bot-message': msg.sender === 'bot' }">
+        <p [innerHTML]="msg.text"></p>
+      </div>
+    </div>
+    <div *ngIf="isLoading" class="message-wrapper">
+      <div class="message bot-message typing-indicator">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-footer">
+    <div *ngIf="finalJobData" class="action-buttons">
+      <p-button class="try-again" label="Tentar novamente" (click)="sendMessage('recomeçar')"></p-button>
+      <p-button class="accept" label="Aceitar sugestão" (click)="acceptSuggestion()"></p-button>
+    </div>
+
+    <form (ngSubmit)="sendMessage()" class="chat-input-wrapper">
+      <div class="chat-input">
+
+        <input type="text" pInputText placeholder="Explique as características da vaga" [(ngModel)]="userInput"
+          [ngModelOptions]="{standalone: true}" [disabled]="isLoading">
+      </div>
+
+      <button pButton type="submit" class="p-button-text send-button" [disabled]="isLoading">
+        <img class="send-icon" src="assets/icons/send.svg" alt="Enviar">
+      </button>
+    </form>
+  </div>
+</div>

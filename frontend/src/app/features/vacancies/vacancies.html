@@ -1,0 +1,55 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Vagas</h1>
+  </div>
+
+  <nav class="tabs">
+    <div class="tab-list">
+      <a routerLink="em-andamento" routerLinkActive="active-tab" class="tab-link tab-vacancies-in-progress-link">
+        <svg-icon src="assets/icons/elevation.svg" svgClass="tab-icon-user"></svg-icon>
+        Em andamento
+      </a>
+      <a routerLink="pausada" routerLinkActive="active-tab" class="tab-link tab-vacancies-paused-link">
+        <svg-icon src="assets/icons/motion_photos_paused.svg" svgClass="tab-icon-user"></svg-icon>
+        Pausada
+      </a>
+      <a routerLink="finalizada" routerLinkActive="active-tab" class="tab-link tab-vacancies-finished-link">
+        <svg-icon src="assets/icons/task_alt.svg" svgClass="tab-icon-user"></svg-icon>
+        Finalizada
+      </a>
+      <div class="tab-rectangle-wrapper">
+        <svg-icon src="assets/icons/rectangle.svg" svgClass="tab-icon-rectangle"></svg-icon>
+      </div>
+      <a routerLink="triagem-de-curriculos" routerLinkActive="active-tab" class="tab-link tab-resumes-screening-link">
+        <svg-icon src="assets/icons/resume-file.svg" svgClass="tab-icon-resume"></svg-icon>
+        Triagem de curriculos
+      </a>
+    </div>
+    <div class="tab-actions">
+      <button class="create-vacancies-button" routerLink="/vagas/nova">
+        <svg-icon src="assets/icons/add.svg" svgClass="create-vacancies-icon"></svg-icon>
+        <span class="create-vacancies-button-label">Criar vaga</span>
+      </button>
+      <button
+        class="update-vacancies-button"
+        (click)="onSync()"
+        [disabled]="loading"
+        title="Buscar vagas no CSOD e salvar no banco"
+      >
+        <svg-icon src="assets/icons/refresh.svg" svgClass="update-vacancies-icon"></svg-icon>
+        <span class="update-vacancies-button-label">
+          {{ loading ? 'Atualizando...' : 'Atualizar' }}
+        </span>
+      </button>
+
+      <!-- Alerta de sucesso/erro -->
+      <div *ngIf="msg" style="margin-left:12px; margin-top:8px;">
+        {{ msg }}
+      </div>
+    </div>
+  </nav>
+
+  <div class="tab-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>

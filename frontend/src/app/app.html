@@ -1,0 +1,10 @@
+<div class="app-container">
+  <app-sidebar 
+    [isSidebarCollapsed]="isSidebarCollapsed" 
+    (toggleSidebar)="onSidebarToggle()"
+  ></app-sidebar>
+
+  <main class="main-content" [class.sidebar-collapsed]="isSidebarCollapsed">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,32 @@
+<div class="page-container">
+    <div class="page-header">
+        <h1>Configurações</h1>
+    </div>
+
+    <nav class="tabs">
+        <div class="tab-list">
+            <a routerLink="gestao-de-usuarios" routerLinkActive="active-tab" class="tab-link tab-user-management-link">
+                <svg-icon src="assets/icons/person.svg" svgClass="tab-icon-user"></svg-icon>
+                Gestão de usuários
+            </a>
+            <a routerLink="restricoes-de-acesso" routerLinkActive="active-tab" class="tab-link tab-access-restrictions-link">
+                <svg-icon src="assets/icons/cached.svg" svgClass="tab-icon-access"></svg-icon>
+                Restrições de acesso
+            </a>
+            <a routerLink="registros-de-auditoria" routerLinkActive="active-tab" class="tab-link tab-audit-logs-link">
+                <svg-icon src="assets/icons/format_list_bulleted.svg" svgClass="tab-icon-audit"></svg-icon>
+                Registros de auditoria
+            </a>
+        </div>
+        <div class="tab-actions">
+            <button class="export-button">
+                <svg-icon src="assets/icons/upload-icon.svg" svgClass="export-button-icon"></svg-icon>
+                <span class="export-button-label">Exportar</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="tab-content">
+        <router-outlet></router-outlet>
+    </div>
+</div>

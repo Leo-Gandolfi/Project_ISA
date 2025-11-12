@@ -1,0 +1,269 @@
+:host {
+  --primary-color: #3b82f6;
+  --primary-color-text: #ffffff;
+  --surface-border: #dee2e6;
+  --surface-ground: #f8f9fa;
+  --text-color: #495057;
+  --text-color-secondary: #6c757d;
+  --border-radius: 6px;
+  --p-breadcrumb-gap: 0.625rem;
+  display: block;
+  height: 100%;
+}
+
+:host ::ng-deep {
+  .app-breadcrumb {
+
+    .p-breadcrumb-list .p-breadcrumb-item .p-breadcrumb-item-label {
+      font-size: 32px;
+    }
+
+    .p-breadcrumb-list>li.p-breadcrumb-item:first-child .p-breadcrumb-item-label {
+      font-weight: 600;
+      color: rgba(120, 120, 120, 0.5);
+    }
+
+    .p-breadcrumb-list>li.p-breadcrumb-item:last-child .p-breadcrumb-item-label {
+      font-weight: 600;
+      color: #787878;
+    }
+  }
+}
+
+.page-wrapper {
+  display: flex;
+  gap: 2rem;
+  transition: all 0.4s ease-in-out;
+  height: 100%;
+}
+
+.page-wrapper.chat-open {
+  .form-container {
+    flex-basis: 60%;
+  }
+
+  app-chat-message {
+    flex-basis: 40%;
+    animation: slideInFromRight 0.4s ease-in-out;
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(50px);
+    opacity: 0;
+  }
+
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.form-container {
+  flex: 1 1 100%;
+  transition: flex-basis 0.4s ease-in-out;
+  max-width: 100%;
+  padding: 32px;
+  position: relative;
+}
+
+.form-container-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: 880px;
+  overflow-y: auto;
+
+  scrollbar-width: none;
+
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+
+  .smart-job {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(75deg, #2B3284 -40.32%, #35A8E9 97.3%);
+
+    span {
+      font-family: "Inter";
+      font-size: 16px;
+      font-weight: 700;
+    }
+  }
+}
+
+.vacancy-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.p-field {
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+
+  input[pInputText],
+  .native-select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ced4da;
+    border-radius: var(--border-radius);
+    background-color: #ffffff;
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      outline: 0;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.2);
+    }
+  }
+}
+
+.p-field-skills {
+  padding-bottom: 4.3rem;
+}
+
+.p-formgrid.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.requirement-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+  min-height: 50px;
+  border: 1px solid #C7C7C7;
+  border-radius: 10px;
+  padding: 10px;
+  gap: 10px;
+
+  max-height: 221px;
+  overflow-y: auto;
+}
+
+.requirement-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--surface-border);
+  background-color: #fff;
+  font-size: 16px;
+
+  button {
+    background: transparent;
+    border: none;
+    padding: 0.25rem;
+    cursor: pointer;
+    color: var(--text-color-secondary);
+
+    &:hover {
+      color: #e74c3c;
+    }
+  }
+}
+
+.p-inputgroup {
+  display: flex;
+
+  input {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    flex-grow: 1;
+  }
+
+  button {
+    background-color: #20A07D;
+    border-color: #20A07D;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    padding: 10px;
+    margin-left: 0.4rem;
+  }
+}
+
+quill-editor {
+  background-color: #fff;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  ::ng-deep .ql-container.ql-snow {
+    min-height: 200px;
+    font-size: 1rem;
+    border-bottom-left-radius: var(--border-radius);
+    border-bottom-right-radius: var(--border-radius);
+  }
+
+  ::ng-deep .ql-toolbar.ql-snow {
+    display: flex;
+    justify-content: flex-end;
+    border-bottom: 1px solid #dee2e6;
+    border-top: none;
+    border-left: hidden;
+    border-right: hidden;
+  }
+}
+
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 12px;
+  border-top: 1px solid #E5E5E5;
+  width: 100%;
+  z-index: 1111;
+  background-color: #FFF;
+
+  .save-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #3AAA8B;
+    color: #FFF;
+    cursor: pointer;
+
+    .save-button-label {
+      font-family: "Inter";
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}

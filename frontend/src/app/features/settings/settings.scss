@@ -1,0 +1,99 @@
+svg-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px;
+}
+
+.page-header {
+    padding: 10px;
+
+    h1 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 600;
+        color: #787878;
+    }
+}
+
+.tabs {
+    display: flex;
+    gap: 20px;
+}
+
+.tab-list {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 665px;
+
+    .tab-link {
+        font-family: "Inter";
+        padding: 10px;
+        text-decoration: none;
+        color: #6c757d;
+        font-weight: 600;
+        border-bottom: 2px solid transparent;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        width: auto;
+        flex: 0 0 auto;
+        white-space: nowrap;
+
+        &.active-tab {
+            color: var(--primary-color, #20A07D);
+            border-bottom-color: var(--primary-color, #20A07D);
+        }
+
+        &.tab-user-management-link {
+
+
+            .tab-icon-user {
+                width: 16px;
+                height: 20px;
+            }
+        }
+
+        &.tab-access-restrictions-link {}
+
+        &.tab-audit-logs-link {}
+    }
+}
+
+.tab-actions {
+    display: flex;
+    justify-content: end;
+    width: 100%;
+
+    .export-button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        border: 1px solid #3AAA8B;
+        border-radius: 10px;
+        background: transparent;
+        color: #3AAA8B;
+        cursor: pointer;
+
+        .export-button-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .export-button-label {
+            font-family: "Inter";
+            font-size: 16px;
+            font-weight: 700;
+        }
+    }
+}
